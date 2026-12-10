@@ -714,6 +714,912 @@
         </div>
     </div>
 
+    <!-- SERVICIO NUEVO: CONSULTAR TIPO COMBOS -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-get">GET</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/consultartipocombos</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Consultar Tipos de Combos</h3>
+            <p class="desc">
+                Retorna el listado de tipos de combos registrados en <code>Agro_tipoCombos</code> ordenados por identificador.
+                (Ruta alternativa: <code>/SP_Agro_ConsultarTipoCombos</code>).
+            </p>
+
+            <h4>Parámetros</h4>
+            <p class="desc">No requiere parámetros de entrada.</p>
+
+            <h4>Campos que Devuelve</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">id</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador único del tipo de combo.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">descripcion</td>
+                        <td class="field-type">String</td>
+                        <td>Descripción del tipo de combo.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Ejemplo de Respuesta JSON</h4>
+            <pre>[
+  {
+    "id": 1,
+    "descripcion": "Combo Familiar"
+  },
+  {
+    "id": 2,
+    "descripcion": "Combo Pareja"
+  }
+]</pre>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: CONSULTAR TIPO PRODUCTO (CON AGRO_TIPOCOMBOS) -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-get">GET</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/consCTipoProducto/{bandera}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Consultar Tipo de Producto (Actualizado con Agro_tipoCombos)</h3>
+            <p class="desc">
+                Ejecuta el procedimiento <code>paC_TipoProducto</code> y retorna el listado de tipos de producto incluyendo la nueva columna de salida <code>Agro_tipoCombos</code>.
+            </p>
+
+            <h4>Parámetros de Ruta (Obligatorio)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">bandera</td>
+                        <td class="field-type">Integer</td>
+                        <td>Bandera de consulta enviada al SP (ej. 1).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Campos que Devuelve</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">CD_PRDCTO</td>
+                        <td class="field-type">Integer</td>
+                        <td>Código del tipo de producto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">DSCRPCION</td>
+                        <td class="field-type">String</td>
+                        <td>Descripción del tipo de producto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">CD_ESTADO</td>
+                        <td class="field-type">Integer</td>
+                        <td>Código de estado.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">imagen / imagenDos / imagenTres</td>
+                        <td class="field-type">String</td>
+                        <td>URLs o rutas de las imágenes asociadas.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">crctzcionCrta / crctzcionLrga</td>
+                        <td class="field-type">String</td>
+                        <td>Caracterización corta y larga.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">PRFJO</td>
+                        <td class="field-type">String</td>
+                        <td>Prefijo del producto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Agro_tipoCombos</td>
+                        <td class="field-type">String</td>
+                        <td>Nuevo campo de salida agregado desde <code>paC_TipoProducto</code>.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">TIPO_EMPAQUE</td>
+                        <td class="field-type">String</td>
+                        <td>Tipo de empaque asociado al producto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">CANTIDAD_EMPAQUE</td>
+                        <td class="field-type">String</td>
+                        <td>Cantidad de empaque asociada al producto.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Ejemplo de Respuesta JSON</h4>
+            <pre>[
+  {
+    "CD_PRDCTO": 1,
+    "DSCRPCION": "Papa Criolla",
+    "CD_ESTADO": 1,
+    "imagen": "...",
+    "imagenDos": "...",
+    "imagenTres": "...",
+    "crctzcionCrta": "...",
+    "crctzcionLrga": "...",
+    "PRFJO": "PC",
+    "Agro_tipoCombos": "1",
+    "TIPO_EMPAQUE": "Bolsa",
+    "CANTIDAD_EMPAQUE": "10"
+  }
+]</pre>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: CONSULTAR RELACION COMBOS -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-get">GET</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/consultarrelacioncombos/{idproducto}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Consultar Relación de Combos</h3>
+            <p class="desc">
+                Retorna los registros de <code>Agro_RelacionCombos</code> asociados al producto principal indicado, ordenados por identificador.
+                (Ruta alternativa: <code>/SP_Agro_ConsultarRelacionCombos/{idproducto}</code>).
+            </p>
+
+            <h4>Parámetros de Ruta (Obligatorio)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">idproducto</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del producto principal (<code>idproductoPrincipal</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Campos que Devuelve</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">id</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador único de la relación.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">idproductoPrincipal</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del producto principal del combo.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">idproductorelacion</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del producto relacionado en el combo.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">IdPrecentacion</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador de la presentación asociada.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Ejemplo de Respuesta JSON</h4>
+            <pre>[
+  {
+    "id": 1,
+    "idproductoPrincipal": 100,
+    "idproductorelacion": 205,
+    "IdPrecentacion": 3
+  }
+]</pre>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: GESTIONAR RELACION COMBOS -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/gestionarrelacioncombos/{Bandera}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Gestionar Relación de Combos</h3>
+            <p class="desc">
+                Permite agregar (<code>Bandera = 1</code>) o eliminar (<code>Bandera = 0</code>) registros en <code>Agro_RelacionCombos</code> mediante el SP <code>SP_Agro_GestionarRelacionCombos</code>.
+                (Rutas alternativas: <code>/gestionarrelacioncombos</code>, <code>/SP_Agro_GestionarRelacionCombos</code>, <code>/SP_Agro_GestionarRelacionCombos/{Bandera}</code>).
+            </p>
+
+            <h4>Parámetros de Entrada (Body JSON / Ruta)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">Bandera</td>
+                        <td class="field-type">Integer</td>
+                        <td><code>1</code> para agregar relación, <code>0</code> para eliminar relación (puede enviarse en la URL o en el JSON).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">idproductoPrincipal</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del producto principal (requerido para Bandera = 1).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">idproductorelacion</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del producto relacionado (requerido para Bandera = 1).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">IdPrecentacion</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador de la presentación (requerido para Bandera = 1).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">id</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del registro a eliminar (requerido para Bandera = 0).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Campos que Devuelve</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">Resultado</td>
+                        <td class="field-type">Integer</td>
+                        <td><code>1</code> si la operación fue exitosa, <code>0</code> si ocurrió un error o no se encontró el registro.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Mensaje</td>
+                        <td class="field-type">String</td>
+                        <td>Mensaje descriptivo del resultado de la operación.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div>
+                    <h4>Ejemplo Body JSON (Agregar - Bandera 1)</h4>
+                    <pre>{
+  "idproductoPrincipal": 100,
+  "idproductorelacion": 205,
+  "IdPrecentacion": 3
+}</pre>
+                </div>
+                <div>
+                    <h4>Ejemplo Body JSON (Eliminar - Bandera 0)</h4>
+                    <pre>{
+  "id": 15
+}</pre>
+                </div>
+            </div>
+
+            <h4>Ejemplo de Respuesta JSON</h4>
+            <pre>[
+  {
+    "Resultado": 1,
+    "Mensaje": "Registro agregado correctamente"
+  }
+]</pre>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: AGRO_PROD_RELACIONCOMBO_MOD -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/agroprodrelacioncombomod/{Bandera}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Actualizar Tipo Combo del Producto</h3>
+            <p class="desc">
+                Actualiza el campo <code>Agro_tipoCombos</code> de la tabla <code>agro_producto</code> mediante el SP <code>agro_prod_RelacionCombo_mod</code>.
+                (Ruta alternativa: <code>/agro_prod_RelacionCombo_mod/{Bandera}</code>).
+            </p>
+
+            <h4>Parámetros de Ruta (Obligatorio)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">Bandera</td>
+                        <td class="field-type">Integer</td>
+                        <td><code>1</code> para ejecutar la actualización.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Parámetros de Entrada (Body JSON)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">IdProducto</td>
+                        <td class="field-type">Integer</td>
+                        <td>Código del producto (<code>CD_PRDCTO</code>).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Estado</td>
+                        <td class="field-type">Integer</td>
+                        <td><code>1</code> = Combo, <code>2</code> = No combo.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div>
+                    <h4>Ejemplo Body JSON</h4>
+                    <pre>{
+  "IdProducto": 15,
+  "Estado": 1
+}</pre>
+                </div>
+                <div>
+                    <h4>Ejemplo de Respuesta</h4>
+                    <pre>"Exitoso"</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: AGRO_EMPAQUE_MOD -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/agroempaquemod/{Bandera}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Gestionar Empaques (Agro_Empaque_MOD)</h3>
+            <p class="desc">
+                Permite insertar o eliminar registros en la tabla <code>AGRO_EMPAQUE</code> mediante el procedimiento <code>Agro_Empaque_MOD</code>, retornando el identificador generado o afectado.
+                (Ruta alternativa: <code>/Agro_Empaque_MOD/{Bandera}</code>).
+            </p>
+
+            <h4>Parámetros de Ruta (Obligatorio)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">Bandera</td>
+                        <td class="field-type">Integer</td>
+                        <td>Indicador de acción a ejecutar en el SP.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Parámetros de Entrada (Body JSON)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">DESCRIPCION</td>
+                        <td class="field-type">String</td>
+                        <td>Descripción del empaque (máx. 200 caracteres).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">CD_ESTADO</td>
+                        <td class="field-type">Integer</td>
+                        <td>Código de estado del empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">PESO</td>
+                        <td class="field-type">BigDecimal (DECIMAL 18,2)</td>
+                        <td>Peso del empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Unidades</td>
+                        <td class="field-type">Integer</td>
+                        <td>Cantidad de unidades.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Defecto</td>
+                        <td class="field-type">Integer</td>
+                        <td>Indicador de empaque por defecto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Id</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del empaque (<code>ID_EMPAQUE</code>) para operaciones sobre un registro existente.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div>
+                    <h4>Ejemplo Body JSON</h4>
+                    <pre>{
+  "DESCRIPCION": "Bolsa 5 Kg",
+  "CD_ESTADO": 1,
+  "PESO": 5.00,
+  "Unidades": 10,
+  "Defecto": 0,
+  "Id": 0
+}</pre>
+                </div>
+                <div>
+                    <h4>Ejemplo de Respuesta</h4>
+                    <pre>"12"</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: AGRO_CONSULTAREMPAQUES -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-get">GET</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/agroconsultarempaques</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Consultar Empaques (Agro_ConsultarEmpaques)</h3>
+            <p class="desc">
+                Retorna el listado de empaques registrados en <code>AGRO_EMPAQUE</code> ordenados de forma descendente por <code>ID_EMPAQUE</code>.
+                (Ruta alternativa: <code>/Agro_ConsultarEmpaques</code>).
+            </p>
+
+            <h4>Parámetros</h4>
+            <p class="desc">No requiere parámetros de entrada.</p>
+
+            <h4>Campos que Devuelve</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">ID_EMPAQUE</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador único del empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">DESCRIPCION</td>
+                        <td class="field-type">String</td>
+                        <td>Descripción del empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">CD_ESTADO</td>
+                        <td class="field-type">Integer</td>
+                        <td>Código de estado del empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">PESO</td>
+                        <td class="field-type">BigDecimal</td>
+                        <td>Peso del empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Unidades</td>
+                        <td class="field-type">Integer</td>
+                        <td>Cantidad de unidades.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Defecto</td>
+                        <td class="field-type">Integer</td>
+                        <td>Indicador de empaque por defecto.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Ejemplo de Respuesta JSON</h4>
+            <pre>[
+  {
+    "ID_EMPAQUE": 12,
+    "DESCRIPCION": "Bolsa 5 Kg",
+    "CD_ESTADO": 1,
+    "PESO": 5.00,
+    "Unidades": 10,
+    "Defecto": 0
+  }
+]</pre>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: SP_AGRO_CREARRELACIONEMPAQUE -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/agrocrearrelacionempaque/{Bandera}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Crear o Eliminar Relación de Empaque (SP_Agro_CrearRelacionEmpaque)</h3>
+            <p class="desc">
+                Permite crear (<code>Bandera = 1</code>) o eliminar (<code>Bandera = 2</code>) la relación entre un producto y un empaque en <code>AGRO_RELACION_EMPAQUE</code>.
+                (Ruta alternativa: <code>/SP_Agro_CrearRelacionEmpaque/{Bandera}</code>).
+            </p>
+
+            <h4>Parámetros de Ruta (Obligatorio)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">Bandera</td>
+                        <td class="field-type">Integer</td>
+                        <td><code>1</code> para insertar relación, <code>2</code> para eliminar relación.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Parámetros de Entrada (Body JSON)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">CD_PRDCTO</td>
+                        <td class="field-type">Integer</td>
+                        <td>Código del producto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">ID_EMPAQUE</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del empaque.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div>
+                    <h4>Ejemplo Body JSON</h4>
+                    <pre>{
+  "CD_PRDCTO": 15,
+  "ID_EMPAQUE": 4
+}</pre>
+                </div>
+                <div>
+                    <h4>Ejemplo de Respuesta</h4>
+                    <pre>"25"</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: AGRO_CONSULTARRELACIONESEMPAQUE -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-get">GET</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/agroconsultarrelacionesempaque</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Consultar Relaciones de Empaque (Agro_ConsultarRelacionesEmpaque)</h3>
+            <p class="desc">
+                Retorna todas las relaciones registradas entre productos y empaques en la tabla <code>AGRO_RELACION_EMPAQUE</code>.
+                (Ruta alternativa: <code>/Agro_ConsultarRelacionesEmpaque</code>).
+            </p>
+
+            <h4>Parámetros</h4>
+            <p class="desc">No requiere parámetros de entrada.</p>
+
+            <h4>Campos que Devuelve</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">CD_PRDCTO</td>
+                        <td class="field-type">Integer</td>
+                        <td>Código del producto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">ID_EMPAQUE</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del empaque relacionado.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Ejemplo de Respuesta JSON</h4>
+            <pre>[
+  {
+    "CD_PRDCTO": 15,
+    "ID_EMPAQUE": 4
+  },
+  {
+    "CD_PRDCTO": 15,
+    "ID_EMPAQUE": 7
+  }
+]</pre>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: AGRO_CREACIONEMPAQUE -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/agrocreacionempaque/{Bandera}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Creación de Empaque (Agro_CreacionEmpaque)</h3>
+            <p class="desc">
+                Permite crear registros en la tabla <code>AGRO_EMPAQUE</code> mediante el procedimiento almacenado <code>Agro_CreacionEmpaque</code>.
+                (Ruta alternativa: <code>/Agro_CreacionEmpaque/{Bandera}</code>).
+            </p>
+
+            <h4>Parámetros de Ruta (Obligatorio)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">Bandera</td>
+                        <td class="field-type">Integer</td>
+                        <td><code>1</code> para crear el empaque.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Parámetros de Entrada (Body JSON)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">IdEmpaque</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del empaque (enviar <code>0</code> al crear).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">descripcion</td>
+                        <td class="field-type">String</td>
+                        <td>Descripción del empaque (máx. 500 caracteres).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">PESO</td>
+                        <td class="field-type">BigDecimal (DECIMAL 8,2)</td>
+                        <td>Peso del empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">unidades</td>
+                        <td class="field-type">Integer</td>
+                        <td>Cantidad de unidades.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Defecto</td>
+                        <td class="field-type">Integer</td>
+                        <td>Indicador de empaque por defecto.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div>
+                    <h4>Ejemplo Body JSON</h4>
+                    <pre>{
+  "IdEmpaque": 0,
+  "descripcion": "Bolsa 5 Kg",
+  "PESO": 5.00,
+  "unidades": 10,
+  "Defecto": 0
+}</pre>
+                </div>
+                <div>
+                    <h4>Ejemplo de Respuesta</h4>
+                    <pre>"Empaque creado correctamente"</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICIO ACTUALIZADO: MODCTIPOPRODUCTO -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/modCTipoProducto/{bandera}</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Modificar Tipo de Producto (paC_TipoProductoMod)</h3>
+            <p class="desc">
+                Actualiza o crea un tipo de producto mediante el procedimiento <code>paC_TipoProductoMod</code>, incluyendo los nuevos campos <code>Agro_combos</code>, <code>TIPO_Empaque</code> y <code>cantidad_empaque</code>.
+            </p>
+
+            <h4>Parámetros de Ruta (Obligatorio)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">bandera</td>
+                        <td class="field-type">Integer</td>
+                        <td>Indicador de operación en el SP.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Nuevos Campos Agregados (Body JSON)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">Agro_combos</td>
+                        <td class="field-type">Integer</td>
+                        <td>Indicador o tipo de combo del producto.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">TIPO_Empaque</td>
+                        <td class="field-type">Integer</td>
+                        <td>Identificador del tipo de empaque.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">cantidad_empaque</td>
+                        <td class="field-type">Integer</td>
+                        <td>Cantidad asociada al empaque.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div>
+                    <h4>Ejemplo Body JSON</h4>
+                    <pre>{
+  "DSCRPCION": "Papa Criolla",
+  "imagen": "...",
+  "imagenDos": "...",
+  "imagenTres": "...",
+  "crctzcionCrta": "...",
+  "crctzcionLrga": "...",
+  "ESTADO": 1,
+  "CD_PRDCTO": 15,
+  "PREFIJO": "PC",
+  "Agro_combos": 1,
+  "TIPO_Empaque": 4,
+  "cantidad_empaque": 10
+}</pre>
+                </div>
+                <div>
+                    <h4>Ejemplo de Respuesta</h4>
+                    <pre>"Exitoso"</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICIO NUEVO: UPLOAD DOCUMENTOS -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/uploadDocumentos</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Subir Archivo a Documentos (uploadDocumentos)</h3>
+            <p class="desc">
+                Permite subir un archivo mediante <code>multipart/form-data</code> y almacenarlo en la ruta
+                <code>C:\inetpub\wwwroot\ImagenesAgroapoya2\Documentos</code>.
+            </p>
+
+            <h4>Parámetros de Entrada (form-data)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">file</td>
+                        <td class="field-type">MultipartFile (File)</td>
+                        <td>Archivo a cargar en el servidor.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Ejemplo de Respuesta</h4>
+            <pre>"Archivo Subido Correctamente"</pre>
+        </div>
+    </div>
+
     <footer>
         <p>&copy; 2026 Agroapoya2 &bull; CDI Software. Microservicios listos para consumo.</p>
     </footer>

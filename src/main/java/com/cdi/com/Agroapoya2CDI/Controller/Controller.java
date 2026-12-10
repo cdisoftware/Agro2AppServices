@@ -383,10 +383,21 @@ import com.cdi.com.Agroapoya2CDI.Entity.paC_MinimoCompraEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.paC_MinimoCompraTotalEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.paC_MinimoCompraTotalModEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.paC_MinimoCompraTotalRelacionModEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.paC_CarroComprasMod_AdminExeclEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.SP_Agro_ConsultarTipoCombosEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.SP_Agro_ConsultarRelacionCombosEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.SP_Agro_GestionarRelacionCombosEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.agro_prod_RelacionCombo_modEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.Agro_Empaque_MODEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.Agro_ConsultarEmpaquesEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.SP_Agro_CrearRelacionEmpaqueEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.Agro_ConsultarRelacionesEmpaqueEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.Agro_CreacionEmpaqueEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.pa_CTextosOfertaConsultaEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.pa_CTextosOfertaEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.productosEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.sp_ActualizarConjuntoEmbajadorEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.sp_ActualizarValorTopingConTrazaEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.sp_ConsultarPagosPorEmbajadorEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.sp_ReporteEmbajadoresConjuntosEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.sp_ReporteVecinoConjuntosEntity;
@@ -868,10 +879,21 @@ import com.cdi.com.Agroapoya2CDI.Services.paC_MinimoCompraService;
 import com.cdi.com.Agroapoya2CDI.Services.paC_MinimoCompraTotalModService;
 import com.cdi.com.Agroapoya2CDI.Services.paC_MinimoCompraTotalRelacionModService;
 import com.cdi.com.Agroapoya2CDI.Services.paC_MinimoCompraTotalService;
+import com.cdi.com.Agroapoya2CDI.Services.paC_CarroComprasMod_AdminExeclService;
+import com.cdi.com.Agroapoya2CDI.Services.SP_Agro_ConsultarTipoCombosService;
+import com.cdi.com.Agroapoya2CDI.Services.SP_Agro_ConsultarRelacionCombosService;
+import com.cdi.com.Agroapoya2CDI.Services.SP_Agro_GestionarRelacionCombosService;
+import com.cdi.com.Agroapoya2CDI.Services.agro_prod_RelacionCombo_modService;
+import com.cdi.com.Agroapoya2CDI.Services.Agro_Empaque_MODService;
+import com.cdi.com.Agroapoya2CDI.Services.Agro_ConsultarEmpaquesService;
+import com.cdi.com.Agroapoya2CDI.Services.SP_Agro_CrearRelacionEmpaqueService;
+import com.cdi.com.Agroapoya2CDI.Services.Agro_ConsultarRelacionesEmpaqueService;
+import com.cdi.com.Agroapoya2CDI.Services.Agro_CreacionEmpaqueService;
 import com.cdi.com.Agroapoya2CDI.Services.pa_CTextosOfertaConsultaService;
 import com.cdi.com.Agroapoya2CDI.Services.pa_CTextosOfertaService;
 import com.cdi.com.Agroapoya2CDI.Services.productosService;
 import com.cdi.com.Agroapoya2CDI.Services.sp_ActualizarConjuntoEmbajadorService;
+import com.cdi.com.Agroapoya2CDI.Services.sp_ActualizarValorTopingConTrazaService;
 import com.cdi.com.Agroapoya2CDI.Services.sp_ConsultarPagosPorEmbajadorService;
 import com.cdi.com.Agroapoya2CDI.Services.sp_ReporteEmbajadoresConjuntosService;
 import com.cdi.com.Agroapoya2CDI.Services.sp_ReporteVecinoConjuntosService;
@@ -2383,6 +2405,39 @@ public class Controller {
     @Autowired
     Admin_listadoEmbajadoresService serviceAdmin_listadoEmbajadoresService;
 
+    @Autowired
+    sp_ActualizarValorTopingConTrazaService servicesp_ActualizarValorTopingConTrazaService;
+
+    @Autowired
+    paC_CarroComprasMod_AdminExeclService servicepaC_CarroComprasMod_AdminExeclService;
+
+    @Autowired
+    SP_Agro_ConsultarTipoCombosService serviceSP_Agro_ConsultarTipoCombosService;
+
+    @Autowired
+    SP_Agro_ConsultarRelacionCombosService serviceSP_Agro_ConsultarRelacionCombosService;
+
+    @Autowired
+    SP_Agro_GestionarRelacionCombosService serviceSP_Agro_GestionarRelacionCombosService;
+
+    @Autowired
+    agro_prod_RelacionCombo_modService serviceagro_prod_RelacionCombo_modService;
+
+    @Autowired
+    Agro_Empaque_MODService serviceAgro_Empaque_MODService;
+
+    @Autowired
+    Agro_ConsultarEmpaquesService serviceAgro_ConsultarEmpaquesService;
+
+    @Autowired
+    SP_Agro_CrearRelacionEmpaqueService serviceSP_Agro_CrearRelacionEmpaqueService;
+
+    @Autowired
+    Agro_ConsultarRelacionesEmpaqueService serviceAgro_ConsultarRelacionesEmpaqueService;
+
+    @Autowired
+    Agro_CreacionEmpaqueService serviceAgro_CreacionEmpaqueService;
+
     
     @GetMapping("/consultainfogeneral/{ID}/{subId}")
     public List<INFOGENERALEntity> ConsultaInfoGeneral(
@@ -2713,6 +2768,35 @@ public class Controller {
             file.transferTo(new File("C:/inetpub/wwwroot/ImagenesAgroapoya2/Facturas/" + fileName));
         } catch (IOException | IllegalStateException ex) {
             System.out.println("Error " + ex);
+        }
+        UploadFileResponse uploadfile = new UploadFileResponse(fileName, fileDownloadUri,
+                file.getContentType(), file.getSize());
+        uploadfile.getFileDownloadUri();
+        return JSONObject.quote("Archivo Subido Correctamente");
+    }
+
+    @PostMapping("/uploadDocumentos")
+    public String uploadDocumentos(@RequestParam("file") MultipartFile file) {
+        String fileName = null;
+        try {
+            fileName = fileStorageService.storeFile(file);
+        } catch (FileStorageException ex) {
+            System.out.println("Error " + ex);
+        }
+        String fileDownloadUri = ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/ImagenesAgroapoya2/")
+                .path(fileName)
+                .toUriString();
+        fileDownloadUri = fileDownloadUri.replace(":8089/ImagenesAgroapoya2", "");
+        try {
+            File destino = new File("C:/inetpub/wwwroot/ImagenesAgroapoya2/Documentos/" + fileName);
+            if (!destino.getParentFile().exists()) {
+                destino.getParentFile().mkdirs();
+            }
+            file.transferTo(destino);
+        } catch (IOException | IllegalStateException ex) {
+            System.out.println("Error " + ex);
+            return JSONObject.quote("Error al subir el archivo: " + ex.getMessage());
         }
         UploadFileResponse uploadfile = new UploadFileResponse(fileName, fileDownloadUri,
                 file.getContentType(), file.getSize());
@@ -6146,6 +6230,78 @@ public class Controller {
     public List<Admin_listadoEmbajadoresEntity> ConsultaAdminListadoEmbajadores(
             @PathVariable Integer Bandera) {
         return serviceAdmin_listadoEmbajadoresService.ConsultaAdminListadoEmbajadores(Bandera);
+    }
+
+    @PostMapping({"/actualizarvalortopingcontraza", "/sp_ActualizarValorTopingConTraza"})
+    public String actualizaValorTopingConTraza(
+            @RequestBody sp_ActualizarValorTopingConTrazaEntity entidad) {
+        return servicesp_ActualizarValorTopingConTrazaService.actualizaValorTopingConTraza(entidad);
+    }
+
+    @PostMapping({"/modccarrocomprasadminexecl/{Bandera}", "/paC_CarroComprasMod_AdminExecl/{Bandera}"})
+    public String modCCarroComprasAdminExecl(
+            @RequestBody paC_CarroComprasMod_AdminExeclEntity entidad,
+            @PathVariable Integer Bandera) {
+        return servicepaC_CarroComprasMod_AdminExeclService.modCCarroComprasAdminExecl(entidad, Bandera);
+    }
+
+    @GetMapping({"/consultartipocombos", "/SP_Agro_ConsultarTipoCombos"})
+    public List<SP_Agro_ConsultarTipoCombosEntity> ConsultaTipoCombos() {
+        return serviceSP_Agro_ConsultarTipoCombosService.ConsultaTipoCombos();
+    }
+
+    @GetMapping({"/consultarrelacioncombos/{idproducto}", "/SP_Agro_ConsultarRelacionCombos/{idproducto}"})
+    public List<SP_Agro_ConsultarRelacionCombosEntity> ConsultaRelacionCombos(
+            @PathVariable Integer idproducto) {
+        return serviceSP_Agro_ConsultarRelacionCombosService.ConsultaRelacionCombos(idproducto);
+    }
+
+    @PostMapping({"/gestionarrelacioncombos", "/gestionarrelacioncombos/{Bandera}", "/SP_Agro_GestionarRelacionCombos", "/SP_Agro_GestionarRelacionCombos/{Bandera}"})
+    public List<SP_Agro_GestionarRelacionCombosEntity> GestionarRelacionCombos(
+            @RequestBody SP_Agro_GestionarRelacionCombosEntity entidad,
+            @PathVariable(required = false) Integer Bandera) {
+        if (Bandera != null) {
+            entidad.setBandera(Bandera);
+        }
+        return serviceSP_Agro_GestionarRelacionCombosService.GestionarRelacionCombos(entidad);
+    }
+
+    @PostMapping({"/agroprodrelacioncombomod/{Bandera}", "/agro_prod_RelacionCombo_mod/{Bandera}"})
+    public String modAgroProdRelacionCombo(
+            @RequestBody agro_prod_RelacionCombo_modEntity entidad,
+            @PathVariable Integer Bandera) {
+        return serviceagro_prod_RelacionCombo_modService.modAgroProdRelacionCombo(entidad, Bandera);
+    }
+
+    @PostMapping({"/agroempaquemod/{Bandera}", "/Agro_Empaque_MOD/{Bandera}"})
+    public String modAgroEmpaque(
+            @RequestBody Agro_Empaque_MODEntity entidad,
+            @PathVariable Integer Bandera) {
+        return serviceAgro_Empaque_MODService.modAgroEmpaque(entidad, Bandera);
+    }
+
+    @GetMapping({"/agroconsultarempaques", "/Agro_ConsultarEmpaques"})
+    public List<Agro_ConsultarEmpaquesEntity> ConsultarEmpaques() {
+        return serviceAgro_ConsultarEmpaquesService.ConsultarEmpaques();
+    }
+
+    @PostMapping({"/agrocrearrelacionempaque/{Bandera}", "/SP_Agro_CrearRelacionEmpaque/{Bandera}"})
+    public String crearRelacionEmpaque(
+            @RequestBody SP_Agro_CrearRelacionEmpaqueEntity entidad,
+            @PathVariable Integer Bandera) {
+        return serviceSP_Agro_CrearRelacionEmpaqueService.crearRelacionEmpaque(entidad, Bandera);
+    }
+
+    @GetMapping({"/agroconsultarrelacionesempaque", "/Agro_ConsultarRelacionesEmpaque"})
+    public List<Agro_ConsultarRelacionesEmpaqueEntity> ConsultarRelacionesEmpaque() {
+        return serviceAgro_ConsultarRelacionesEmpaqueService.ConsultarRelacionesEmpaque();
+    }
+
+    @PostMapping({"/agrocreacionempaque/{Bandera}", "/Agro_CreacionEmpaque/{Bandera}"})
+    public String crearEmpaque(
+            @RequestBody Agro_CreacionEmpaqueEntity entidad,
+            @PathVariable Integer Bandera) {
+        return serviceAgro_CreacionEmpaqueService.crearEmpaque(entidad, Bandera);
 
     }
 }

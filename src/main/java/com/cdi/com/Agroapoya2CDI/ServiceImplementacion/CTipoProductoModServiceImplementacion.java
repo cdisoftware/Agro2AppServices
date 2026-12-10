@@ -29,6 +29,9 @@ public class CTipoProductoModServiceImplementacion implements CTipoProductoModSe
             modRespuesta.registerStoredProcedureParameter("ESTADO", Integer.class, ParameterMode.IN);
             modRespuesta.registerStoredProcedureParameter("CD_PRDCTO", Integer.class, ParameterMode.IN);
             modRespuesta.registerStoredProcedureParameter("PREFIJO", String.class, ParameterMode.IN);
+            modRespuesta.registerStoredProcedureParameter("Agro_combos", Integer.class, ParameterMode.IN);
+            modRespuesta.registerStoredProcedureParameter("TIPO_Empaque", Integer.class, ParameterMode.IN);
+            modRespuesta.registerStoredProcedureParameter("cantidad_empaque", Integer.class, ParameterMode.IN);
             modRespuesta.setParameter("bandera", bandera);
             modRespuesta.setParameter("DSCRPCION", entidad.getDSCRPCION());
             modRespuesta.setParameter("imagen", entidad.getImagen());
@@ -39,6 +42,9 @@ public class CTipoProductoModServiceImplementacion implements CTipoProductoModSe
             modRespuesta.setParameter("ESTADO", entidad.getESTADO());
             modRespuesta.setParameter("CD_PRDCTO", entidad.getCD_PRDCTO());
             modRespuesta.setParameter("PREFIJO", entidad.getPREFIJO());
+            modRespuesta.setParameter("Agro_combos", entidad.getAgro_combos());
+            modRespuesta.setParameter("TIPO_Empaque", entidad.getTIPO_Empaque());
+            modRespuesta.setParameter("cantidad_empaque", entidad.getCantidad_empaque());
 
             modRespuesta.execute();
             return JSONObject.quote((String) modRespuesta.getOutputParameterValue("Respuesta"));
@@ -47,7 +53,7 @@ public class CTipoProductoModServiceImplementacion implements CTipoProductoModSe
                     + " - Parametros: " + bandera + "/" + entidad.getDSCRPCION() + "/" + entidad.getImagen() + "/"
                     + entidad.getImagenDos() + "/" + entidad.getImagenTres() + "/" + entidad.getCrctzcionCrta() + "/"
                     + entidad.getCrctzcionLrga() + "/" + entidad.getESTADO() + "/" + entidad.getCD_PRDCTO() + "/"
-                    + entidad.getPREFIJO()
+                    + entidad.getPREFIJO() + "/" + entidad.getAgro_combos() + "/" + entidad.getTIPO_Empaque() + "/" + entidad.getCantidad_empaque()
                     + " - ERROR JAVA = " + ex);
         }
     }

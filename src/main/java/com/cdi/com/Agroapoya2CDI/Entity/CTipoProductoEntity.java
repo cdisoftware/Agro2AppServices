@@ -45,4 +45,13 @@ public class CTipoProductoEntity {
     @JsonProperty("PRFJO")
     public String PRFJO;
 
+    @JsonProperty("Agro_tipoCombos")
+    public String Agro_tipoCombos;
+
+    @JsonProperty("TIPO_EMPAQUE")
+    public String TIPO_EMPAQUE;
+
+    @JsonProperty("CANTIDAD_EMPAQUE")
+    public String CANTIDAD_EMPAQUE;
+
 }

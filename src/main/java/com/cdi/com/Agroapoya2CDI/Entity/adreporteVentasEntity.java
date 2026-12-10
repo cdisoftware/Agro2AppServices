@@ -122,4 +122,13 @@ public class adreporteVentasEntity {
 
     @JsonProperty("fcha_compra_fin")
     public String fcha_compra_fin;
+
+    @JsonProperty("ComentarioRegistro")
+    public String ComentarioRegistro;
+
+    @JsonProperty("IdManychatUsuario")
+    public String IdManychatUsuario;
+
+    @JsonProperty("Usucodig")
+    public Integer Usucodig;
 }

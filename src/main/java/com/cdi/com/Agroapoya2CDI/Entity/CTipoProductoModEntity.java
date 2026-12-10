@@ -50,4 +50,13 @@ public class CTipoProductoModEntity {
 
     @JsonProperty("PREFIJO")
     public String PREFIJO;
+
+    @JsonProperty("Agro_combos")
+    public Integer Agro_combos;
+
+    @JsonProperty("TIPO_Empaque")
+    public Integer TIPO_Empaque;
+
+    @JsonProperty("cantidad_empaque")
+    public Integer cantidad_empaque;
 }
