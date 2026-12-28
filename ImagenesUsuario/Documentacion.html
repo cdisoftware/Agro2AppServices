@@ -1620,6 +1620,83 @@
         </div>
     </div>
 
+    <!-- SERVICIO NUEVO: IKON_REGISTRAREMBAJADOR -->
+    <div class="service-card">
+        <div class="card-header">
+            <span class="badge badge-post">POST</span>
+            <span class="endpoint-url">https://localhost:1016/Agroapoya2/ikonregistrarembajador</span>
+        </div>
+        <div class="card-body">
+            <h3>&bull; Registrar Embajador IKON (Ikon_RegistrarEmbajador)</h3>
+            <p class="desc">
+                Registra un usuario y su conjunto de embajador mediante el SP <code>Ikon_RegistrarEmbajador</code>.
+                El campo <code>COORDENADAS</code> <strong>no se envía en el JSON</strong>; se calcula automáticamente a partir de <code>direccion</code> mediante Google Maps Geocoding API (si la dirección es inválida o no arroja resultados, asigna por defecto <code>4.60971, -74.08175</code> del centro de Bogotá).
+                (Ruta alternativa: <code>/Ikon_RegistrarEmbajador</code>).
+            </p>
+
+            <h4>Parámetros de Entrada (Body JSON)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="field-name">nombres</td>
+                        <td class="field-type">String</td>
+                        <td>Nombre completo del embajador.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">telefono</td>
+                        <td class="field-type">String</td>
+                        <td>Número de celular del embajador.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">correo</td>
+                        <td class="field-type">String</td>
+                        <td>Correo electrónico del embajador.</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">direccion</td>
+                        <td class="field-type">String</td>
+                        <td>Dirección física (usada para calcular automáticamente <code>COORDENADAS</code>).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">CMNTRIO</td>
+                        <td class="field-type">String</td>
+                        <td>Comentario o identificador de origen (ej. <code>"IKON"</code>).</td>
+                    </tr>
+                    <tr>
+                        <td class="field-name">Complemento_direccion</td>
+                        <td class="field-type">String</td>
+                        <td>Complemento de dirección (casa, torre, apto, etc.).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <div>
+                    <h4>Ejemplo Body JSON</h4>
+                    <pre>{
+  "nombres": "Lina embajador prb",
+  "telefono": "3046123677",
+  "correo": "lina.fernanda.rc@gmail.77",
+  "direccion": "calle 68 b # 68g - 68, Bogota",
+  "CMNTRIO": "IKON",
+  "Complemento_direccion": "Casa 3 piso"
+}</pre>
+                </div>
+                <div>
+                    <h4>Ejemplo de Respuesta</h4>
+                    <pre>"1| https://agroapoya2.co/ap.html?e=1A2B"</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <p>&copy; 2026 Agroapoya2 &bull; CDI Software. Microservicios listos para consumo.</p>
     </footer>

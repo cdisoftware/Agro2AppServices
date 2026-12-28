@@ -393,6 +393,7 @@ import com.cdi.com.Agroapoya2CDI.Entity.Agro_ConsultarEmpaquesEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.SP_Agro_CrearRelacionEmpaqueEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.Agro_ConsultarRelacionesEmpaqueEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.Agro_CreacionEmpaqueEntity;
+import com.cdi.com.Agroapoya2CDI.Entity.Ikon_RegistrarEmbajadorEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.pa_CTextosOfertaConsultaEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.pa_CTextosOfertaEntity;
 import com.cdi.com.Agroapoya2CDI.Entity.productosEntity;
@@ -889,6 +890,7 @@ import com.cdi.com.Agroapoya2CDI.Services.Agro_ConsultarEmpaquesService;
 import com.cdi.com.Agroapoya2CDI.Services.SP_Agro_CrearRelacionEmpaqueService;
 import com.cdi.com.Agroapoya2CDI.Services.Agro_ConsultarRelacionesEmpaqueService;
 import com.cdi.com.Agroapoya2CDI.Services.Agro_CreacionEmpaqueService;
+import com.cdi.com.Agroapoya2CDI.Services.Ikon_RegistrarEmbajadorService;
 import com.cdi.com.Agroapoya2CDI.Services.pa_CTextosOfertaConsultaService;
 import com.cdi.com.Agroapoya2CDI.Services.pa_CTextosOfertaService;
 import com.cdi.com.Agroapoya2CDI.Services.productosService;
@@ -2437,6 +2439,9 @@ public class Controller {
 
     @Autowired
     Agro_CreacionEmpaqueService serviceAgro_CreacionEmpaqueService;
+
+    @Autowired
+    Ikon_RegistrarEmbajadorService serviceIkon_RegistrarEmbajadorService;
 
     
     @GetMapping("/consultainfogeneral/{ID}/{subId}")
@@ -6302,6 +6307,12 @@ public class Controller {
             @RequestBody Agro_CreacionEmpaqueEntity entidad,
             @PathVariable Integer Bandera) {
         return serviceAgro_CreacionEmpaqueService.crearEmpaque(entidad, Bandera);
+    }
+
+    @PostMapping({"/ikonregistrarembajador", "/Ikon_RegistrarEmbajador"})
+    public String registrarEmbajador(
+            @RequestBody Ikon_RegistrarEmbajadorEntity entidad) {
+        return serviceIkon_RegistrarEmbajadorService.registrarEmbajador(entidad);
 
     }
 }
